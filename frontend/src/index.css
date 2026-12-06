@@ -282,3 +282,23 @@ textarea { resize: vertical; }
 .pw input::-ms-reveal { display: none; }
 .pw__toggle { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; border-radius: 8px; color: var(--muted); cursor: pointer; }
 .pw__toggle:hover { color: var(--text); background: var(--bg-alt); }
+
+/* Mobile polish */
+@media (max-width: 560px) {
+  /* Admin top bar: one row */
+  .admin__bar-inner { flex-wrap: nowrap; gap: 0.6rem; min-height: 56px; }
+  .admin__bar .logo { font-size: 1rem; min-width: 0; }
+  .admin__label { display: none; }            /* hides "Admin Profile" */
+  .admin__user { flex: none; gap: 0.5rem; font-size: 0.85rem; }
+  .admin__who-prefix { display: none; }       /* hides "Signed in as" */
+  .admin__who { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin__main h1 { font-size: 1.6rem; }
+
+  /* Buttons */
+  .hero__cta { flex-direction: column; }
+  .hero__cta .btn { width: 100%; }
+  .form__actions .btn { flex: 1 1 100%; }
+  .table__actions .btn, .row__actions .btn { flex: 1 1 auto; }
+  .toolbar .filters { width: 100%; }
+  .pager, .pager__buttons { justify-content: center; }
+}

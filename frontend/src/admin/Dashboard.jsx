@@ -346,10 +346,10 @@ export default function Dashboard() {
             {site?.logo_url
               ? <img src={site.logo_url} alt="" className="logo__img" />
               : <span className="logo__mark" />}
-            {site?.brand_name} <span className="muted">Admin Profile</span>
+            {site?.brand_name} <span className="muted admin__label">Admin Profile</span>
           </Link>
           <div className="admin__user">
-            <span>Signed in as {user.name || user.username}</span>
+            <span className="admin__who"><span className="admin__who-prefix">Signed in as </span>{user.name || user.username}</span>
             <button className="btn btn--small btn--ghost" onClick={signOut}>Log out</button>
           </div>
         </div>
