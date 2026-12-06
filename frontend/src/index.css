@@ -69,6 +69,7 @@ p { margin: 0 0 1em; }
 .nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .logo { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.02em; }
 .logo__mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+.logo__img { width: 22px; height: 22px; border-radius: 7px; object-fit: contain; flex: none; }
 .nav__links { display: flex; align-items: center; gap: 1.6rem; }
 .nav__links button { background: none; border: 0; font: inherit; font-weight: 500; color: var(--text); cursor: pointer; padding: 0.3rem 0; position: relative; }
 .nav__links button::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--brand); transition: width 0.25s; }

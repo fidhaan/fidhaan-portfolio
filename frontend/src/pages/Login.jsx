@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import PasswordInput from '../components/PasswordInput'
+import { useSite } from '../site'
 
 export default function Login() {
+  const site = useSite()
   const { user, login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -31,7 +33,12 @@ export default function Login() {
   return (
     <div className="login">
       <form className="card login__card" onSubmit={submit}>
-        <Link to="/" className="logo"><span className="logo__mark" />Fidhaan</Link>
+        <Link to="/" className="logo">
+          {site?.logo_url
+            ? <img src={site.logo_url} alt="" className="logo__img" />
+            : <span className="logo__mark" />}
+          {site?.brand_name ?? 'Fidhaan'}
+        </Link>
         <h1>Admin sign in</h1>
         <p className="muted">Authorized administrators only.</p>
         <label>Username

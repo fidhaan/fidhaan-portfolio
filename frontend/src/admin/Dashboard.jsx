@@ -342,7 +342,12 @@ export default function Dashboard() {
     <div className="admin">
       <header className="admin__bar">
         <div className="container admin__bar-inner">
-          <Link to="/" className="logo"><span className="logo__mark" />{site?.brand_name} <span className="muted">Admin Profile</span></Link>
+          <Link to="/" className="logo">
+            {site?.logo_url
+              ? <img src={site.logo_url} alt="" className="logo__img" />
+              : <span className="logo__mark" />}
+            {site?.brand_name} <span className="muted">Admin Profile</span>
+          </Link>
           <div className="admin__user">
             <span>Signed in as {user.name || user.username}</span>
             <button className="btn btn--small btn--ghost" onClick={signOut}>Log out</button>

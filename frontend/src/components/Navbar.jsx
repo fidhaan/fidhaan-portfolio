@@ -40,7 +40,10 @@ export default function Navbar() {
     <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
       <div className="container nav__inner">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo__mark" />{site?.brand_name}
+          {site?.logo_url
+            ? <img src={site.logo_url} alt="" className="logo__img" />
+            : <span className="logo__mark" />}
+          {site?.brand_name}
         </Link>
         <button
           className="nav__toggle"

@@ -111,7 +111,8 @@ class ProfileChangeRequest(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 class SiteSettings(models.Model):
-    brand_name = models.CharField(max_length=40, default="Fidhaan")  # top-left logo text
+    brand_name = models.CharField(max_length=40, default="Fidhaan")
+    logo = models.ImageField(upload_to="site/", blank=True, null=True)  # navbar logo image
     footer_name = models.CharField(max_length=80, default="Muhammad Fidhaan F M")
     hero_eyebrow = models.CharField(max_length=80, default="Full-stack web developer")
     hero_greeting = models.CharField(max_length=120, default="Hi, I'm Muhammad Fidhaan F M")
